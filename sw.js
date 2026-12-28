@@ -1,4 +1,4 @@
-/* version d833650dc6 */
+/* version 906a800b8e */
 const SHELL='murattil-shell',AUDIO='murattil-audio',FILES=["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

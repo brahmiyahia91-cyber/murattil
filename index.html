@@ -340,7 +340,8 @@ $('#pl-prev').onclick=()=>{if(pos>0)pos--;left=times;start()};
 let tipT;function tip(c,title,text,more){const t=$('#tip');t.style.setProperty('--c',`var(--c-${c})`);t.replaceChildren(el('b',0,title),el('div',0,text));
  const r=el('div','row');if(more)r.append(btn('اقرأ الدرس',more,'mini'));r.append(btn('إغلاق',()=>t.hidden=true,'mini'));t.append(r);t.hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>t.hidden=true,12000)}
 /* verse rendering: highlight ranges keep Arabic letters joined; spans are the fallback */
-const HL=self.CSS&&CSS.highlights&&self.Highlight;let ranges=[];
+/* some phone browsers (Huawei among them) accept highlights but never paint them, so phones get spans */
+const HL=!/Android|Harmony|Huawei|ArkWeb/i.test(navigator.userAgent)&&self.CSS&&CSS.highlights&&self.Highlight;let ranges=[];
 const st=el('style');document.head.append(st);
 st.textContent=Object.keys(R).map(r=>`::highlight(${r}){color:var(--c-${R[r][1]})}`).join('')+'::highlight(pick){background-color:color-mix(in srgb,var(--p2) 40%,transparent)}';
 function verse(v,show,pick){const p=el('p','verse');
